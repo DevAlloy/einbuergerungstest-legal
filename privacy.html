@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Privacy Policy</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.5; margin: 0; }
+    header { padding: 16px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    main { max-width: 920px; padding: 24px 16px; margin: 0 auto; }
+    footer { border-top: 1px solid #eee; padding: 16px; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    h2 { margin-top: 28px; }
+    .muted { color: #666; font-size: 0.95em; }
+    .lang a { margin-right: 10px; text-decoration: none; }
+    .lang a.active { font-weight: 700; text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="muted">Bürger Test</div>
+    <h1 id="title">Privacy Policy</h1>
+    <div class="muted" id="updated">Last updated: 22.01.2026</div>
+  </div>
+  <div class="lang">
+    <a id="linkDE" href="?lang=de">Deutsch</a>
+    <a id="linkEN" href="?lang=en">English</a>
+  </div>
+</header>
+
+<main>
+  <p id="intro"></p>
+
+  <h2 id="s1"></h2>
+  <p id="s1_p1"></p>
+
+  <h2 id="s2"></h2>
+  <p id="s2_p1"></p>
+  <ul id="s2_list"></ul>
+
+  <h2 id="s3"></h2>
+  <p id="s3_p1"></p>
+  <ul id="s3_list"></ul>
+  <p id="s3_p2"></p>
+
+  <h2 id="s4"></h2>
+  <p id="s4_p1"></p>
+
+  <h2 id="s5"></h2>
+  <p id="s5_p1"></p>
+
+  <h2 id="s6"></h2>
+  <p id="s6_p1"></p>
+
+  <h2 id="s7"></h2>
+  <p id="s7_p1"></p>
+
+  <p class="muted">
+    <a id="termsLink" href="terms.html">Terms of Use</a>
+  </p>
+</main>
+
+<footer>
+  <div class="muted" id="footerNote"></div>
+</footer>
+
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const lang = (params.get("lang") || localStorage.getItem("lang") || "en");
+  localStorage.setItem("lang", lang);
+
+  document.getElementById("linkDE").classList.toggle("active", lang === "de");
+  document.getElementById("linkEN").classList.toggle("active", lang === "en");
+  document.getElementById("termsLink").href = "terms.html?lang=" + lang;
+
+  const t = {
+    en: {
+      title: "Privacy Policy",
+      updated: "Last updated: 22.01.2026",
+      intro: "This Privacy Policy explains how <strong>Bürger Test</strong> (“the App”) processes information when you use the App.",
+      s1: "1. Personal Data",
+      s1_p1: "The App does not require registration and does not directly collect personal data such as name, email address, or phone number.",
+      s2: "2. Analytics",
+      s2_p1: "The App collects anonymous or pseudonymous usage data to improve functionality and learning experience.",
+      s2_list: [
+        "Screen views and navigation",
+        "Practice sessions and test completion",
+        "Correct and incorrect answers (using internal question IDs)",
+        "Use of learning features such as translations",
+        "Technical data such as app version and device language"
+      ],
+      s3: "3. Advertising and User Choices",
+      s3_p1: "The App is offered either free of charge with advertising or as a paid version without ads. Users can choose between:",
+      s3_list: [
+        "Personalized advertising by providing consent",
+        "Non-personalized advertising without providing consent",
+        "A one-time in-app purchase to permanently disable advertising"
+      ],
+      s3_p2: "Advertising is provided via Google AdMob. AdMob may process data such as Advertising ID, IP address, device information, and ad interactions in accordance with Google’s Privacy Policy: https://policies.google.com/privacy",
+      s4: "4. In-App Purchases",
+      s4_p1: "Payments for optional in-app purchases are processed by Apple App Store or Google Play. We do not receive or store payment details.",
+      s5: "5. Data Sharing",
+      s5_p1: "We do not sell personal data. Limited data may be shared with service providers (e.g. Google AdMob or analytics providers) solely to operate the App.",
+      s6: "6. Children’s Privacy",
+      s6_p1: "The App is not directed at children under 13. We do not knowingly collect personal data from children.",
+      s7: "7. Contact",
+      s7_p1: "For privacy-related questions contact: <br><strong>Email:</strong> justapps.team@gmail.com",
+      footer: "This document is provided for informational purposes and does not constitute legal advice."
+    },
+    de: {
+      title: "Datenschutzerklärung",
+      updated: "Zuletzt aktualisiert: 22.01.2015",
+      intro: "Diese Datenschutzerklärung erläutert, wie <strong>Bürger Test</strong> („die App“) Informationen bei der Nutzung verarbeitet.",
+      s1: "1. Personenbezogene Daten",
+      s1_p1: "Die App erfordert keine Registrierung und erhebt keine personenbezogenen Daten wie Name, E-Mail-Adresse oder Telefonnummer.",
+      s2: "2. Analyse (Analytics)",
+      s2_p1: "Die App erhebt anonyme oder pseudonyme Nutzungsdaten zur Verbesserung der Funktionalität und des Lernerlebnisses.",
+      s2_list: [
+        "Bildschirmaufrufe und Navigation",
+        "Übungseinheiten und abgeschlossene Tests",
+        "Richtige und falsche Antworten (interne Frage-IDs)",
+        "Nutzung von Lernfunktionen wie Übersetzungen",
+        "Technische Daten wie App-Version und Gerätesprache"
+      ],
+      s3: "3. Werbung und Auswahlmöglichkeiten",
+      s3_p1: "Die App wird entweder kostenlos mit Werbung oder als kostenpflichtige Version ohne Werbung angeboten. Nutzer können wählen zwischen:",
+      s3_list: [
+        "Personalisierter Werbung mit Einwilligung",
+        "Nicht-personalisierter Werbung ohne Einwilligung",
+        "Einem einmaligen In-App-Kauf zur dauerhaften Deaktivierung von Werbung"
+      ],
+      s3_p2: "Die Werbung erfolgt über Google AdMob. Dabei können Daten wie Werbe-ID, IP-Adresse, Geräteinformationen und Interaktionen mit Werbung verarbeitet werden. Weitere Informationen: https://policies.google.com/privacy",
+      s4: "4. In-App-Käufe",
+      s4_p1: "Optionale In-App-Käufe werden über den Apple App Store oder Google Play abgewickelt. Wir speichern keine Zahlungsdaten.",
+      s5: "5. Datenweitergabe",
+      s5_p1: "Wir verkaufen keine personenbezogenen Daten. Begrenzte Daten können an Dienstleister (z. B. Google AdMob oder Analytics-Anbieter) weitergegeben werden.",
+      s6: "6. Datenschutz von Kindern",
+      s6_p1: "Die App richtet sich nicht an Kinder unter 13 Jahren. Wir erheben nicht wissentlich personenbezogene Daten von Kindern.",
+      s7: "7. Kontakt",
+      s7_p1: "Bei Fragen zum Datenschutz kontaktiere uns unter: <br><strong>E-Mail:</strong> justapps.team@gmail.com",
+      footer: "Dieses Dokument dient nur zu Informationszwecken und stellt keine Rechtsberatung dar."
+    }
+  };
+
+  const L = t[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("title").textContent = L.title;
+  document.getElementById("updated").textContent = L.updated;
+  document.getElementById("intro").innerHTML = L.intro;
+  document.getElementById("s1").textContent = L.s1;
+  document.getElementById("s1_p1").textContent = L.s1_p1;
+  document.getElementById("s2").textContent = L.s2;
+  document.getElementById("s2_p1").textContent = L.s2_p1;
+
+  const ul2 = document.getElementById("s2_list"); ul2.innerHTML = "";
+  L.s2_list.forEach(i => ul2.innerHTML += "<li>" + i + "</li>");
+
+  document.getElementById("s3").textContent = L.s3;
+  document.getElementById("s3_p1").textContent = L.s3_p1;
+  const ul3 = document.getElementById("s3_list"); ul3.innerHTML = "";
+  L.s3_list.forEach(i => ul3.innerHTML += "<li>" + i + "</li>");
+  document.getElementById("s3_p2").textContent = L.s3_p2;
+
+  document.getElementById("s4").textContent = L.s4;
+  document.getElementById("s4_p1").textContent = L.s4_p1;
+  document.getElementById("s5").textContent = L.s5;
+  document.getElementById("s5_p1").textContent = L.s5_p1;
+  document.getElementById("s6").textContent = L.s6;
+  document.getElementById("s6_p1").textContent = L.s6_p1;
+  document.getElementById("s7").textContent = L.s7;
+  document.getElementById("s7_p1").innerHTML = L.s7_p1;
+  document.getElementById("footerNote").textContent = L.footer;
+})();
+</script>
+
+</body>
+</html>
